@@ -1,0 +1,20 @@
+FROM docker.io/library/debian:trixie
+
+RUN apt-get update \
+  && apt-get install -y --no-install-recommends \
+  ca-certificates \
+  cmake \
+  file \
+  gcc-aarch64-linux-gnu \
+  g++-aarch64-linux-gnu \
+  git \
+  make \
+  ninja-build \
+  openssh-client \
+  pkg-config \
+  rsync \
+  && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /work
+
+CMD ["/bin/bash"]

@@ -35,6 +35,6 @@ cd ..
 echo "Configuring and building ORB_SLAM3 ..."
 
 mkdir build
-cd build
-cmake .. -DCMAKE_BUILD_TYPE=Release
+cd build || exit 1
+cmake .. -DCMAKE_BUILD_TYPE=Release -DCMAKE_EXPORT_COMPILE_COMMANDS=1
 make -j4
