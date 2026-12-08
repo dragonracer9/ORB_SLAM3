@@ -40,6 +40,23 @@ MESSAGE(${OpenCV_VERSION})
 
 find_package(Eigen3 3.1.0 REQUIRED)
 find_package(Pangolin REQUIRED)
+
+if(CMAKE_CROSSCOMPILING)
+  find_package(OpenGL REQUIRED COMPONENTS OpenGL EGL)
+  find_library(ORB_EPOXY_LIBRARY NAMES epoxy REQUIRED)
+
+  get_target_property(ORB_PANGOLIN_LINKS
+    pango_opengl INTERFACE_LINK_LIBRARIES)
+
+  list(REMOVE_ITEM ORB_PANGOLIN_LINKS
+    "/usr/lib/aarch64-linux-gnu/libepoxy.so")
+  list(APPEND ORB_PANGOLIN_LINKS "${ORB_EPOXY_LIBRARY}")
+
+  set_property(TARGET pango_opengl PROPERTY
+    INTERFACE_LINK_LIBRARIES "${ORB_PANGOLIN_LINKS}")
+endif()
+
+
 find_package(realsense2)
 
 include_directories(
